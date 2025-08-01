@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Para Mi Princesa Miley</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet" />
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background: black;
+      height: 100vh;
+      position: relative;
+      font-family: Arial, sans-serif;
+    }
+
+    canvas {
+      display: none;
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 0;
+    }
+
+    #startButton {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      padding: 20px 40px;
+      font-size: 24px;
+      font-weight: bold;
+      color: white;
+      background: transparent;
+      border: 3px solid;
+      border-radius: 15px;
+      text-shadow: 0 0 5px #fff;
+      cursor: pointer;
+      animation: glow 2s infinite alternate;
+      z-index: 10;
+    }
+
+    @keyframes glow {
+      0% { box-shadow: 0 0 10px #8e44ad, 0 0 20px #9b59b6, 0 0 30px #8e44ad; border-color: #8e44ad; }
+      25% { box-shadow: 0 0 10px #a64ca6, 0 0 20px #b26db2, 0 0 30px #a64ca6; border-color: #a64ca6; }
+      50% { box-shadow: 0 0 10px #6c3483, 0 0 20px #7d3c98, 0 0 30px #6c3483; border-color: #6c3483; }
+      75% { box-shadow: 0 0 10px #9c27b0, 0 0 20px #ab47bc, 0 0 30px #9c27b0; border-color: #9c27b0; }
+      100% { box-shadow: 0 0 10px #8e24aa, 0 0 20px #ce93d8, 0 0 30px #8e24aa; border-color: #8e24aa; }
+    }
+
+    #greetingText {
+      position: absolute;
+      top: 30%;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Pacifico', cursive;
+      font-size: 32px;
+      color: #ff4c4c;
+      text-shadow: 0 0 8px #ff6666, 0 0 12px #ff3333;
+      animation: heartbeat 2s infinite;
+      z-index: 10;
+      white-space: nowrap;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% {
+        transform: translateX(-50%) scale(1);
+        text-shadow: 0 0 8px #ff6666, 0 0 12px #ff3333;
+      }
+      50% {
+        transform: translateX(-50%) scale(1.08);
+        text-shadow: 0 0 12px #ff6666, 0 0 18px #ff1a1a;
+      }
+    }
+
+    #heart-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      overflow: visible;
+      z-index: 5;
+    }
+
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 18px;
+      background-color: #ff1a4b;
+      filter: drop-shadow(0 0 6px #ff1a4b);
+      clip-path: polygon(
+        50% 0%,
+        61% 10%,
+        70% 25%,
+        70% 40%,
+        50% 60%,
+        30% 40%,
+        30% 25%,
+        39% 10%
+      );
+      animation: floatUp 6s ease-in forwards;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 0.9; }
+      100% { transform: translateY(-350px) scale(1.2); opacity: 0; }
+    }
+
+    /* Flores animadas */
+    #flowers {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 250px;
+      z-index: 3;
+      animation: sway 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes sway {
+      0% { transform: translateX(-50%) rotate(-1deg); }
+      50% { transform: translateX(-50%) rotate(1deg); }
+      100% { transform: translateX(-50%) rotate(-1deg); }
+    }
+
+    /* Contenedor del texto tipo Star Wars */
+    #starWarsTextContainer {
+      display: none;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 320px;
+      height: 240px;
+      overflow: hidden;
+      transform: translate(-50%, -50%);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 0 15px 3px rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(6px);
+      border-radius: 12px;
+      z-index: 20;
+      background: rgba(0,0,0,0.4);
+    }
+
+    #starWarsText {
+      position: absolute;
+      bottom: -100%;
+      width: 100%;
+      color: #fff;
+      font-family: 'Arial Black', Arial, sans-serif;
+      font-weight: bold;
+      font-size: 18px;
+      line-height: 1.5;
+      text-shadow:
+        0 0 5px #fff,
+        0 0 10px #fff,
+        0 0 20px #fff,
+        0 0 30px #fff,
+        0 0 40px #fff;
+      animation: scrollUp 30s linear forwards;
+      padding: 0 10px;
+      user-select: none;
+      white-space: pre-line;
+    }
+
+    @keyframes scrollUp {
+      from { bottom: -100%; }
+      to { bottom: 110%; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="greetingText">Feliz 1 de agosto a la novia perfecta &lt;3</div>
+  <button id="startButton">Abrir regalo</button>
+  <canvas id="canvas"></canvas>
+
+  <div id="heart-container"></div>
+
+  <!-- SVG de las flores con animación -->
+  <svg id="flowers" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <g>
+      <circle cx="100" cy="100" r="40" fill="#49b749"/>
+      <path d="M90,140 Q100,100 110,140" stroke="#3aa843" stroke-width="8" fill="none"/>
+      <path d="M100,140 Q100,110 100,80" stroke="#3aa843" stroke-width="6" fill="none"/>
+      <circle cx="85" cy="70" r="15" fill="pink"/>
+      <circle cx="100" cy="65" r="15" fill="pink"/>
+      <circle cx="115" cy="70" r="15" fill="pink"/>
+      <circle cx="92" cy="85" r="15" fill="pink"/>
+      <circle cx="108" cy="85" r="15" fill="pink"/>
+      <circle cx="100" cy="78" r="5" fill="yellow"/>
+    </g>
+  </svg>
+
+  <!-- Contenedor de texto tipo Star Wars -->
+  <div id="starWarsTextContainer">
+    <div id="starWarsText">
+    Creiste que me olvidaria este dia tan especial,
+    donde se celebra a la que haces mis dias felicez y alegres
+    Te amo demasiado mi amor, en tan poco tiempo te volviste
+    alguien que tan especial, te ganaste todo mi corazon,
+    para mi eres la novia perfecta, tienes todo lo que algun 
+    dia hubiera deseado recibir de algun y mucho mas, me gusta 
+    tu carita, tus ojos bellos que tenes, me gustas esos labios
+    que tanto quiero morder JAJAJA y mas importante y por lo que
+    me enamore de ti fue tu como persona, me encanto tu forma de 
+    ser, me gustaste sin siquiera verte como eras fisicamente
+    y a eso se debe el amor genuino que te tengo,
+    me cuesta creer todavia que seamos novios, porque siento 
+    que no soy suficiente para tremenda mujer que eres, 
+    aunque ya deje de pensarlo mucho y solo me dedico a 
+    amarte, cuidarte, quererte y darte todo de mi, espero que
+    con todo esto sepas lo mucho que te amo, y lo muy 
+    enamorado que estoy de ti, espero te guste mucho, 
+    lo hice con mucho carino, y pues que sepas que nunca 
+    seras espectadora conmigo, siempre estare haciendote 
+    cositas linda 
+
+
+
+
+
+    Con todo mi amor,  
+    Tu niño que te adora.
+
+    Creiste que me olvidaria este dia tan especial,
+    donde se celebra a la que haces mis dias felicez y alegres
+    Te amo demasiado mi amor, en tan poco tiempo te volviste
+    alguien que tan especial, te ganaste todo mi corazon,
+    para mi eres la novia perfecta, tienes todo lo que algun 
+    dia hubiera deseado recibir de algun y mucho mas, me gusta 
+    tu carita, tus ojos bellos que tenes, me gustas esos labios
+    que tanto quiero morder JAJAJA y mas importante y por lo que
+    me enamore de ti fue tu como persona, me encanto tu forma de 
+    ser, me gustaste sin siquiera verte como eras fisicamente
+    y a eso se debe el amor genuino que te tengo,
+    me cuesta creer todavia que seamos novios, porque siento 
+    que no soy suficiente para tremenda mujer que eres, 
+    aunque ya deje de pensarlo mucho y solo me dedico a 
+    amarte, cuidarte, quererte y darte todo de mi, espero que
+    con todo esto sepas lo mucho que te amo, y lo muy 
+    enamorado que estoy de ti, espero te guste mucho, 
+    lo hice con mucho carino, y pues que sepas que nunca 
+    seras espectadora conmigo, siempre estare haciendote 
+    cositas linda 
+
+
+    Con todo mi amor,  
+    Tu niño que te adora.
+
+    Creiste que me olvidaria este dia tan especial,
+    donde se celebra a la que haces mis dias felicez y alegres
+    Te amo demasiado mi amor, en tan poco tiempo te volviste
+    alguien que tan especial, te ganaste todo mi corazon,
+    para mi eres la novia perfecta, tienes todo lo que algun 
+    dia hubiera deseado recibir de algun y mucho mas, me gusta 
+    tu carita, tus ojos bellos que tenes, me gustas esos labios
+    que tanto quiero morder JAJAJA y mas importante y por lo que
+    me enamore de ti fue tu como persona, me encanto tu forma de 
+    ser, me gustaste sin siquiera verte como eras fisicamente
+    y a eso se debe el amor genuino que te tengo,
+    me cuesta creer todavia que seamos novios, porque siento 
+    que no soy suficiente para tremenda mujer que eres, 
+    aunque ya deje de pensarlo mucho y solo me dedico a 
+    amarte, cuidarte, quererte y darte todo de mi, espero que
+    con todo esto sepas lo mucho que te amo, y lo muy 
+    enamorado que estoy de ti, espero te guste mucho, 
+    lo hice con mucho carino, y pues que sepas que nunca 
+    seras espectadora conmigo, siempre estare haciendote 
+    cositas linda 
+
+
+    Con todo mi amor,  
+    Tu niño que te adora.
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("canvas");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const phrases = [
+      "Mi Princesa <3", "Mi Bonita", "TE AMOOOO <3",
+      "ME ENCANTAS <3", "Mi Mujer<3 ", "Mi Niña<3 ", "Mi loquita <3"
+    ];
+
+    const images = ["1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg", "6.jpg", "7.jpg", "8.jpg", "9.jpg", "10.jpg", "11.jpg"];
+
+    class Phrase {
+      constructor(text) { this.text = text; this.reset(); }
+      reset() {
+        this.z = Math.random() * 500 + 100;
+        this.x = (Math.random() - 0.5) * 800;
+        this.y = (Math.random() - 0.5) * 800;
+      }
+      update() { this.z -= 2; if (this.z < 1) this.reset(); }
+      draw() {
+        const scale = 200 / this.z;
+        const x = canvas.width / 2 + this.x * scale;
+        const y = canvas.height / 2 + this.y * scale;
+        const size = scale * 20;
+        const brightness = Math.min(1, 300 / this.z);
+        const purpleHue = 270 + (brightness * 60);
+        ctx.font = `${size}px Arial`;
+        ctx.fillStyle = `hsl(${purpleHue}, 100%, ${40 + brightness * 40}%)`;
+        ctx.textAlign = "center";
+        ctx.fillText(this.text, x, y);
+      }
+    }
+
+    class FloatingImage {
+      constructor(src) {
+        this.img = new Image(); this.img.src = src; this.reset();
+      }
+      reset() {
+        this.z = Math.random() * 500 + 100;
+        this.x = (Math.random() - 0.5) * 800;
+        this.y = (Math.random() - 0.5) * 800;
+        this.size = 60;
+      }
+      update() { this.z -= 1; if (this.z < 1) this.reset(); }
+      draw() {
+        const scale = 200 / this.z;
+        const x = canvas.width / 2 + this.x * scale;
+        const y = canvas.height / 2 + this.y * scale;
+        const size = scale * this.size;
+        ctx.globalAlpha = Math.min(1, 300 / this.z);
+        ctx.drawImage(this.img, x - size / 2, y - size / 2, size, size);
+        ctx.globalAlpha = 1;
+      }
+    }
+
+    class Star {
+      constructor() { this.reset(); }
+      reset() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 1.5;
+        this.speed = Math.random() * 0.5 + 0.2;
+      }
+      update() { this.y += this.speed; if (this.y > canvas.height) this.reset(); }
+      draw() {
+        ctx.fillStyle = "white";
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    class ShootingStar {
+      constructor() { this.reset(); }
+      reset() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height / 2;
+        this.len = Math.random() * 80 + 50;
+        this.speed = Math.random() * 4 + 3;
+        this.angle = Math.PI / 4;
+        this.alpha = 1;
+      }
+      update() {
+        this.x += this.speed * Math.cos(this.angle);
+        this.y += this.speed * Math.sin(this.angle);
+        this.alpha -= 0.01;
+        if (this.alpha <= 0) this.reset();
+      }
+      draw() {
+        ctx.strokeStyle = `rgba(255,255,255,${this.alpha})`;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(this.x, this.y);
+        ctx.lineTo(this.x - this.len * Math.cos(this.angle), this.y - this.len * Math.sin(this.angle));
+        ctx.stroke();
+      }
+    }
+
+    const phraseObjs = Array.from({ length: 25 }, () =>
+      new Phrase(phrases[Math.floor(Math.random() * phrases.length)])
+    );
+
+    const imageObjs = Array.from({ length: 5 }, () =>
+      new FloatingImage(images[Math.floor(Math.random() * images.length)])
+    );
+
+    const stars = Array.from({ length: 200 }, () => new Star());
+    const shootingStars = Array.from({ length: 3 }, () => new ShootingStar());
+
+    function animate() {
+      ctx.fillStyle = "rgba(0, 0, 20, 0.2)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      stars.forEach(s => { s.update(); s.draw(); });
+      shootingStars.forEach(s => { s.update(); s.draw(); });
+      phraseObjs.forEach(p => { p.update(); p.draw(); });
+      imageObjs.forEach(img => { img.update(); img.draw(); });
+
+      requestAnimationFrame(animate);
+    }
+
+    document.getElementById('startButton').addEventListener('click', () => {
+      document.getElementById('startButton').style.display = 'none';
+      document.getElementById('greetingText').style.display = 'none';
+      document.getElementById('flowers').style.display = 'none';
+      document.getElementById('starWarsTextContainer').style.display = 'block';
+      canvas.style.display = 'block';
+      animate();
+    });
+
+    const heartContainer = document.getElementById('heart-container');
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.style.left = Math.random() * window.innerWidth + 'px';
+      heart.style.top = Math.random() * (window.innerHeight * 0.6) + 'px';
+      heartContainer.appendChild(heart);
+      setTimeout(() => { heart.remove(); }, 6000);
+    }
+
+    setInterval(createHeart, 200);
+  </script>
+</body>
+</html>
+
